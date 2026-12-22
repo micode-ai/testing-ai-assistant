@@ -128,7 +128,7 @@ export class FlakyDetectorAgent extends BaseAgent {
 
     return {
       statisticalAnalysis: typeof response.content === 'string' ? response.content : JSON.stringify(response.content),
-      model: this.fastModel.modelName || 'gpt-4.1-mini',
+      model: this.fastModel.modelName || 'gpt-6-luna',
       tokensUsed,
     };
   }

@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ChatOpenAI } from '@langchain/openai';
 import { HumanMessage, SystemMessage, AIMessage } from '@langchain/core/messages';
+import { createFastModel } from '../../common/chat-model';
 import { AgentOutput, ChecklistItemChatInput } from '../types';
 
 @Injectable()
@@ -10,11 +11,7 @@ export class ChecklistItemChatService {
   private readonly model: ChatOpenAI;
 
   constructor(private readonly configService: ConfigService) {
-    this.model = new ChatOpenAI({
-      modelName: this.configService.get('OPENAI_MODEL_FAST', 'gpt-4.1-mini'),
-      temperature: 0.3,
-      openAIApiKey: this.configService.get('OPENAI_API_KEY'),
-    });
+    this.model = createFastModel(this.configService, 0.3);
   }
 
   async chat(input: ChecklistItemChatInput): Promise<AgentOutput> {
@@ -42,7 +39,7 @@ export class ChecklistItemChatService {
 
     return {
       result: typeof response.content === 'string' ? response.content : JSON.stringify(response.content),
-      model: this.model.modelName || 'gpt-4.1-mini',
+      model: this.model.modelName || 'gpt-6-luna',
       tokensUsed: response.usage_metadata?.total_tokens ?? 0,
     };
   }

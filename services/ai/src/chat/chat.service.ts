@@ -2,6 +2,7 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ChatOpenAI } from '@langchain/openai';
 import { HumanMessage, AIMessage, SystemMessage, ToolMessage } from '@langchain/core/messages';
+import { createFastModel } from '../common/chat-model';
 import { Subject } from 'rxjs';
 import { ChatRepository } from './chat.repository';
 import { KnowledgeService } from '../knowledge/knowledge.service';
@@ -22,11 +23,7 @@ export class ChatService {
     private readonly knowledgeService: KnowledgeService,
     private readonly configService: ConfigService,
   ) {
-    this.model = new ChatOpenAI({
-      modelName: configService.get('OPENAI_MODEL_FAST', 'gpt-4.1-mini'),
-      openAIApiKey: configService.get('OPENAI_API_KEY'),
-      temperature: 0.3,
-    });
+    this.model = createFastModel(configService, 0.3);
   }
 
   async chat(
