@@ -147,7 +147,7 @@
 
 **Rozwiązania:**
 
-1. Użyj mocniejszego modelu: `OPENAI_MODEL_ADVANCED=o3`
+1. Użyj mocniejszego modelu: `OPENAI_MODEL_ADVANCED=gpt-6-sol`
 2. Zapewnij agentowi AI dostęp do kodu projektu
 3. Zostawiaj informację zwrotną przez `PATCH /ai/generations/:id/feedback`
 

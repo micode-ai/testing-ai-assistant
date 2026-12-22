@@ -359,7 +359,7 @@ terraform destroy -var-file=env/staging.tfvars
 | S3 | MinIO (локальный) |
 | TLS | Нет |
 | Replicas | 1 (каждый сервис) |
-| AI Model | gpt-4.1-mini (экономия) |
+| AI Model | gpt-6-luna (экономия) |
 
 ### Staging
 
@@ -372,7 +372,7 @@ terraform destroy -var-file=env/staging.tfvars
 | S3 | Amazon S3 |
 | TLS | Let's Encrypt (через Traefik) |
 | Replicas | 2 (каждый сервис) |
-| AI Model | gpt-4.1-mini + o3 |
+| AI Model | gpt-6-luna + gpt-6-sol |
 
 ### Production
 
@@ -385,6 +385,6 @@ terraform destroy -var-file=env/staging.tfvars
 | S3 | Amazon S3 (с lifecycle policies) |
 | TLS | Let's Encrypt / ACM |
 | Replicas | 2-5 (autoscaling) |
-| AI Model | gpt-4.1-mini + o3 |
+| AI Model | gpt-6-luna + gpt-6-sol |
 | Мониторинг | Grafana + PagerDuty |
 | Бэкапы | Автоматические (RDS snapshots, S3 versioning) |

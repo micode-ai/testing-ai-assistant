@@ -65,8 +65,8 @@ cp .env.example .env
 | `AI_DB_URL` | `postgresql://postgres:postgres@localhost:5440/ai_db` | Database connection string |
 | `AI_PORT` | `3005` | Service port |
 | `OPENAI_API_KEY` | (empty) | OpenAI API key (required for AI features) |
-| `OPENAI_MODEL_FAST` | `gpt-4.1-mini` | Fast model for lightweight tasks |
-| `OPENAI_MODEL_ADVANCED` | `o3` | Advanced model for complex reasoning |
+| `OPENAI_MODEL_FAST` | `gpt-6-luna` | Fast model for lightweight tasks |
+| `OPENAI_MODEL_ADVANCED` | `gpt-6-sol` | Advanced model for complex reasoning |
 
 #### Notification Service
 

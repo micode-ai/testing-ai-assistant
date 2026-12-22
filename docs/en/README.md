@@ -20,7 +20,7 @@
 | **Cache** | Redis | 7 |
 | **API Gateway** | Traefik | 3.x |
 | **Observability** | OpenTelemetry, Grafana, Loki, Tempo, Prometheus | Various |
-| **AI Models** | OpenAI (gpt-4.1-mini / o3) via LangGraph | Latest |
+| **AI Models** | OpenAI (gpt-6-luna / gpt-6-sol) via LangGraph | Latest |
 | **CI/CD** | GitHub Actions + ArgoCD | - |
 | **IaC** | Terraform + Helm | - |
 

@@ -101,8 +101,8 @@ pnpm dev
 | `AI_DB_URL` | `postgresql://postgres:postgres@localhost:5440/ai_db` | Строка подключения к БД |
 | `AI_PORT` | `3005` | Порт сервиса |
 | `OPENAI_API_KEY` | — | Ключ API OpenAI (обязателен) |
-| `OPENAI_MODEL_FAST` | `gpt-4.1-mini` | Модель для быстрых запросов |
-| `OPENAI_MODEL_ADVANCED` | `o3` | Модель для сложного анализа |
+| `OPENAI_MODEL_FAST` | `gpt-6-luna` | Модель для быстрых запросов |
+| `OPENAI_MODEL_ADVANCED` | `gpt-6-sol` | Модель для сложного анализа |
 
 ### Notification Service
 

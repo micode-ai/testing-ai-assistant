@@ -22,7 +22,7 @@
                         v               v                v                  v
                    ProjectAnalyzer  TestProposer    TestGenerator     shell: git clone
                    Agent            Agent           Agent               tsc, eslint
-                   (gpt-4.1-mini)   (o3)            (o3 + gpt-4.1-mini)
+                   (gpt-6-luna)   (gpt-6-sol)            (gpt-6-sol + gpt-6-luna)
                         |               |                |
                         +-------+-------+----------------+
                                 |
@@ -472,14 +472,14 @@ interface DiffEntry      { filename: string; status: 'added'|'modified'|'removed
 
 | Агент             | Модель                                     | Назначение                     |
 |-------------------|--------------------------------------------|--------------------------------|
-| ProjectAnalyzer   | `OPENAI_MODEL_FAST` (gpt-4.1-mini)         | Анализ структуры репозитория   |
-| TestProposer      | `OPENAI_MODEL_ADVANCED` (o3)               | Предложение тестов с обоснованием |
-| TestGenerator     | `OPENAI_MODEL_ADVANCED` (o3)               | Генерация кода тестов          |
-| TestGenerator (validate) | `OPENAI_MODEL_FAST` (gpt-4.1-mini)  | Валидация сгенерированных тестов |
+| ProjectAnalyzer   | `OPENAI_MODEL_FAST` (gpt-6-luna)         | Анализ структуры репозитория   |
+| TestProposer      | `OPENAI_MODEL_ADVANCED` (gpt-6-sol)               | Предложение тестов с обоснованием |
+| TestGenerator     | `OPENAI_MODEL_ADVANCED` (gpt-6-sol)               | Генерация кода тестов          |
+| TestGenerator (validate) | `OPENAI_MODEL_FAST` (gpt-6-luna)  | Валидация сгенерированных тестов |
 | Исправление валидации | `OPENAI_MODEL_FAST` через generateFast() | Исправление ошибок tsc/eslint  |
 | LLM-проверка      | `OPENAI_MODEL_FAST` через generateFast()   | Пост-генерация: исправление импортов/типов |
 
-Класс `BaseAgent` настраивает обе модели. Для моделей серии `o3` (reasoning) температура не задаётся (не поддерживается). Для `gpt-4.1-mini` температура — 0.1.
+Класс `BaseAgent` настраивает обе модели. Для моделей `gpt-6-sol` (reasoning) температура не задаётся (не поддерживается). Для `gpt-6-luna` температура — 0.1.
 
 **Машина состояний LangGraph для TestGeneratorAgent:**
 
@@ -511,8 +511,8 @@ interface DiffEntry      { filename: string; status: 'added'|'modified'|'removed
 | `DATABASE_URL`            | `postgresql://postgres:postgres@localhost:5440/ai_db` | Строка подключения к БД AI          |
 | `JWT_SECRET`              | (обязательно)                                   | Должен совпадать со всеми другими сервисами |
 | `OPENAI_API_KEY`          | (обязательно)                                   | API-ключ OpenAI                          |
-| `OPENAI_MODEL_FAST`       | `gpt-4.1-mini`                                  | Быстрая модель для анализа/валидации     |
-| `OPENAI_MODEL_ADVANCED`   | `o3`                                            | Продвинутая модель для генерации         |
+| `OPENAI_MODEL_FAST`       | `gpt-6-luna`                                  | Быстрая модель для анализа/валидации     |
+| `OPENAI_MODEL_ADVANCED`   | `gpt-6-sol`                                            | Продвинутая модель для генерации         |
 | `PROJECT_SERVICE_URL`     | `http://localhost:3003`                         | Внутренний URL сервиса проектов          |
 | `ORGANIZATION_SERVICE_URL`| `http://localhost:3002`                         | Внутренний URL сервиса организаций       |
 | `GITLAB_URL`              | `https://gitlab.com`                            | Базовый URL для self-hosted GitLab       |

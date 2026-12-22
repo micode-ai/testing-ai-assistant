@@ -307,8 +307,8 @@ Authorization: Bearer <token>
 OPENAI_API_KEY=sk-ваш-ключ
 
 # Модели
-OPENAI_MODEL_FAST=gpt-4.1-mini      # Для быстрых задач
-OPENAI_MODEL_ADVANCED=o3             # Для сложного анализа
+OPENAI_MODEL_FAST=gpt-6-luna      # Для быстрых задач
+OPENAI_MODEL_ADVANCED=gpt-6-sol             # Для сложного анализа
 ```
 
 ## Архитектура агентов
