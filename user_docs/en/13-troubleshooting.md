@@ -147,7 +147,7 @@
 
 **Solutions:**
 
-1. Use a more powerful model: `OPENAI_MODEL_ADVANCED=o3`
+1. Use a more powerful model: `OPENAI_MODEL_ADVANCED=gpt-6-sol`
 2. Ensure the AI agent has access to project code
 3. Provide feedback via `PATCH /ai/generations/:id/feedback`
 

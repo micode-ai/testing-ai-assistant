@@ -123,7 +123,7 @@ flowchart TD
   "generationId": "uuid",
   "projectId": "uuid",
   "type": "TEST_GEN | BUG_DETECT | FLAKY_DETECT | COVERAGE_ADVICE",
-  "model": "gpt-4.1-mini",
+  "model": "gpt-6-luna",
   "tokensUsed": 2450,
   "timestamp": "2025-01-15T10:30:00.000Z"
 }

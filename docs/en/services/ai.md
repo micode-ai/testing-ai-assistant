@@ -10,7 +10,7 @@
 | **Framework** | NestJS |
 | **Gateway Route** | `/api/ai/*` |
 | **AI Framework** | LangGraph (LangChain) |
-| **Models** | gpt-4.1-mini (fast), o3 (advanced) |
+| **Models** | gpt-6-luna (fast), gpt-6-sol (advanced) |
 
 ## Prisma Schema
 
@@ -111,12 +111,12 @@ The AI service calls Pipeline service endpoints to auto-fetch project context:
 
 | Type | Description | Typical Model |
 |---|---|---|
-| `TEST_GEN` | Generate unit/integration tests for source code | o3 (advanced) |
-| `BUG_DETECT` | Analyze test results and code diffs to detect bugs | o3 (advanced) |
-| `FLAKY_DETECT` | Identify flaky tests through statistical and pattern analysis | gpt-4.1-mini (fast) |
-| `COVERAGE_ADVICE` | Analyze coverage data and recommend improvements | gpt-4.1-mini (fast) |
-| `CHECKLIST_GEN` | Generate a test checklist from app description or URL | o3 (advanced) |
-| `CHECKLIST_TEST_GEN` | Generate Playwright E2E test code from a checklist item | o3 (advanced) |
+| `TEST_GEN` | Generate unit/integration tests for source code | gpt-6-sol (advanced) |
+| `BUG_DETECT` | Analyze test results and code diffs to detect bugs | gpt-6-sol (advanced) |
+| `FLAKY_DETECT` | Identify flaky tests through statistical and pattern analysis | gpt-6-luna (fast) |
+| `COVERAGE_ADVICE` | Analyze coverage data and recommend improvements | gpt-6-luna (fast) |
+| `CHECKLIST_GEN` | Generate a test checklist from app description or URL | gpt-6-sol (advanced) |
+| `CHECKLIST_TEST_GEN` | Generate Playwright E2E test code from a checklist item | gpt-6-sol (advanced) |
 
 ## LangGraph Agent Architecture
 
@@ -149,7 +149,7 @@ flowchart TD
 
 **Output**: Generated test file(s) with imports, describe blocks, test cases, assertions, and mocks.
 
-**Model routing**: Uses the advanced model (o3) for complex code analysis and test generation logic.
+**Model routing**: Uses the advanced model (gpt-6-sol) for complex code analysis and test generation logic.
 
 ### Bug Detector Agent
 
@@ -192,7 +192,7 @@ flowchart TD
 
 **Output**: Bug report with severity ratings, affected files/lines, root cause analysis, and suggested fixes.
 
-**Model routing**: Uses the advanced model (o3) for deep reasoning about failure causes.
+**Model routing**: Uses the advanced model (gpt-6-sol) for deep reasoning about failure causes.
 
 ### Flaky Test Detector Agent
 
@@ -230,7 +230,7 @@ flowchart TD
 
 **Output**: Ranked list of flaky tests with flakiness scores, pattern classifications, and stabilization recommendations.
 
-**Model routing**: Uses the fast model (gpt-4.1-mini) since pattern matching and statistical analysis are less reasoning-intensive.
+**Model routing**: Uses the fast model (gpt-6-luna) since pattern matching and statistical analysis are less reasoning-intensive.
 
 ### Coverage Advisor Agent
 
@@ -264,7 +264,7 @@ flowchart TD
 
 **Output**: Prioritized list of coverage improvement recommendations with specific test case suggestions.
 
-**Model routing**: Uses the fast model (gpt-4.1-mini) for straightforward coverage analysis.
+**Model routing**: Uses the fast model (gpt-6-luna) for straightforward coverage analysis.
 
 ### Checklist Generator Agent
 
@@ -293,7 +293,7 @@ flowchart TD
 
 **Output**: JSON array of checklist items (10-25 items) with title, description, expected behavior, and priority.
 
-**Model routing**: Uses the advanced model (o3) for thorough feature analysis.
+**Model routing**: Uses the advanced model (gpt-6-sol) for thorough feature analysis.
 
 ### Checklist Test Generator Agent
 
@@ -322,7 +322,7 @@ flowchart TD
 
 **Output**: Complete Playwright test file using accessible selectors (`getByRole`, `getByLabel`, `getByText`), with screenshots at key points.
 
-**Model routing**: Uses the advanced model (o3) for accurate selector and assertion generation.
+**Model routing**: Uses the advanced model (gpt-6-sol) for accurate selector and assertion generation.
 
 ## Chat Agent Architecture
 
@@ -353,7 +353,7 @@ flowchart TD
     style ToolCheck fill:#eab308,color:#000
 ```
 
-**Model routing**: Uses the fast model (gpt-4.1-mini) for low-latency conversational responses.
+**Model routing**: Uses the fast model (gpt-6-luna) for low-latency conversational responses.
 
 **Conversation persistence**: Each conversation is stored with its full message history. Conversations are scoped to a project and user, allowing contextual follow-up questions.
 
@@ -432,9 +432,9 @@ The service uses two OpenAI models with different characteristics:
 ```mermaid
 flowchart LR
     Request["Generation<br/>Request"] --> Router{"Generation<br/>Type?"}
-    Router -- "TEST_GEN" --> Advanced["o3<br/>(Advanced Model)"]
+    Router -- "TEST_GEN" --> Advanced["gpt-6-sol<br/>(Advanced Model)"]
     Router -- "BUG_DETECT" --> Advanced
-    Router -- "FLAKY_DETECT" --> Fast["gpt-4.1-mini<br/>(Fast Model)"]
+    Router -- "FLAKY_DETECT" --> Fast["gpt-6-luna<br/>(Fast Model)"]
     Router -- "COVERAGE_ADVICE" --> Fast
     Router -- "CHECKLIST_GEN" --> Advanced
     Router -- "CHECKLIST_TEST_GEN" --> Advanced
@@ -446,8 +446,8 @@ flowchart LR
 
 | Model | Variable | Use Cases | Characteristics |
 |---|---|---|---|
-| **gpt-4.1-mini** | `OPENAI_MODEL_FAST` | Flaky detection, coverage advice, chat | Low latency, lower cost, sufficient for pattern matching and conversation |
-| **o3** | `OPENAI_MODEL_ADVANCED` | Test generation, bug detection, checklist generation, checklist test generation | Deep reasoning, higher accuracy for code generation |
+| **gpt-6-luna** | `OPENAI_MODEL_FAST` | Flaky detection, coverage advice, chat | Low latency, lower cost, sufficient for pattern matching and conversation |
+| **gpt-6-sol** | `OPENAI_MODEL_ADVANCED` | Test generation, bug detection, checklist generation, checklist test generation | Deep reasoning, higher accuracy for code generation |
 
 ## Feedback Loop
 

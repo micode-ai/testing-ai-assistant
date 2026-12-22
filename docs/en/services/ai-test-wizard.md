@@ -22,7 +22,7 @@ The AI Test Generation Wizard is a multi-step orchestration feature that analyze
                         v               v                v                  v
                    ProjectAnalyzer  TestProposer    TestGenerator     shell: git clone
                    Agent            Agent           Agent               tsc, eslint
-                   (gpt-4.1-mini)   (o3)            (o3 + gpt-4.1-mini)
+                   (gpt-6-luna)   (gpt-6-sol)            (gpt-6-sol + gpt-6-luna)
                         |               |                |
                         +-------+-------+----------------+
                                 |
@@ -472,14 +472,14 @@ Additionally, `fixImportPaths()` runs after generation to correct relative impor
 
 | Agent             | Model                                      | Purpose                        |
 |-------------------|--------------------------------------------|--------------------------------|
-| ProjectAnalyzer   | `OPENAI_MODEL_FAST` (gpt-4.1-mini)         | Analyze repo structure         |
-| TestProposer      | `OPENAI_MODEL_ADVANCED` (o3)               | Propose tests with rationale   |
-| TestGenerator     | `OPENAI_MODEL_ADVANCED` (o3)               | Generate test code             |
-| TestGenerator (validate) | `OPENAI_MODEL_FAST` (gpt-4.1-mini)  | Validate generated tests       |
+| ProjectAnalyzer   | `OPENAI_MODEL_FAST` (gpt-6-luna)         | Analyze repo structure         |
+| TestProposer      | `OPENAI_MODEL_ADVANCED` (gpt-6-sol)               | Propose tests with rationale   |
+| TestGenerator     | `OPENAI_MODEL_ADVANCED` (gpt-6-sol)               | Generate test code             |
+| TestGenerator (validate) | `OPENAI_MODEL_FAST` (gpt-6-luna)  | Validate generated tests       |
 | Validation fix    | `OPENAI_MODEL_FAST` via generateFast()     | Fix tsc/eslint errors          |
 | LLM review pass   | `OPENAI_MODEL_FAST` via generateFast()     | Post-generation import/type fix|
 
-The `BaseAgent` class configures both models. For `o3`-series reasoning models, temperature is not set (not supported). For `gpt-4.1-mini`, temperature is 0.1.
+The `BaseAgent` class configures both models. For `gpt-6-sol` reasoning models, temperature is not set (not supported). For `gpt-6-luna`, temperature is 0.1.
 
 **LangGraph state machine for TestGeneratorAgent:**
 
@@ -511,8 +511,8 @@ The wizard uses **fast mode** (`generateFast`) for batch generation, then runs a
 | `DATABASE_URL`            | `postgresql://postgres:postgres@localhost:5440/ai_db` | AI database connection string      |
 | `JWT_SECRET`              | (required)                                      | Must match all other services            |
 | `OPENAI_API_KEY`          | (required)                                      | OpenAI API key                           |
-| `OPENAI_MODEL_FAST`       | `gpt-4.1-mini`                                  | Fast model for analysis/validation       |
-| `OPENAI_MODEL_ADVANCED`   | `o3`                                            | Advanced model for generation            |
+| `OPENAI_MODEL_FAST`       | `gpt-6-luna`                                  | Fast model for analysis/validation       |
+| `OPENAI_MODEL_ADVANCED`   | `gpt-6-sol`                                            | Advanced model for generation            |
 | `PROJECT_SERVICE_URL`     | `http://localhost:3003`                         | Internal URL for project service         |
 | `ORGANIZATION_SERVICE_URL`| `http://localhost:3002`                         | Internal URL for organization service    |
 | `GITLAB_URL`              | `https://gitlab.com`                            | Base URL for self-hosted GitLab          |

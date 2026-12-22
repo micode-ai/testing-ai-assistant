@@ -115,7 +115,7 @@ Services use `@Public()` decorator + `@Controller('api/v1/...')` for inter-servi
 - **Prisma**: Each service has its own `prisma/schema.prisma` and `generated/prisma/` client (gitignored).
 - **Dashboard API clients**: Each backend has its own fetch wrapper in `apps/dashboard/src/lib/api/`. Client components must pass `token` from `useSession()` explicitly — `auth()` only works server-side.
 - **Dashboard navigation**: Sidebar uses tiered visibility controlled by Zustand store (`org-store.ts`): Tier 0 (always), Tier 1 (when org selected), Tier 2 (when project selected). Project context is synced from route params via `useProjectContext` hook in `projects/[projectId]/layout.tsx`.
-- **AI Agents**: LangGraph state machines in `services/ai/src/agents/`. Pattern: analyze → generate → validate → refine (up to 3x) → format. Two models: `OPENAI_MODEL_ADVANCED` (o3) for generation, `OPENAI_MODEL_FAST` (gpt-4.1-mini) for validation.
+- **AI Agents**: LangGraph state machines in `services/ai/src/agents/`. Pattern: analyze → generate → validate → refine (up to 3x) → format. Two models: `OPENAI_MODEL_ADVANCED` (gpt-6-sol) for generation, `OPENAI_MODEL_FAST` (gpt-6-luna) for validation.
 - **Test execution**: Temporal workflows in `services/test-runner/src/workflows/`. Activities report progress via HTTP to pipeline service. Steps appear on UI via polling (3s) + SSE.
 
 ### Design Tokens (Dashboard)

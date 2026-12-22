@@ -338,8 +338,8 @@ Ustaw w `.env`:
 OPENAI_API_KEY=sk-twoj-klucz
 
 # Modele
-OPENAI_MODEL_FAST=gpt-4.1-mini      # Dla szybkich zadań
-OPENAI_MODEL_ADVANCED=o3             # Dla złożonej analizy
+OPENAI_MODEL_FAST=gpt-6-luna      # Dla szybkich zadań
+OPENAI_MODEL_ADVANCED=gpt-6-sol             # Dla złożonej analizy
 ```
 
 ## Architektura agentów
