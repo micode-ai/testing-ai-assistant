@@ -79,7 +79,7 @@ Respond with ONLY valid JSON matching this exact structure:
 
     return {
       result: JSON.stringify(profile),
-      model: this.fastModel.modelName || 'gpt-4.1-mini',
+      model: this.fastModel.modelName || 'gpt-6-luna',
       tokensUsed,
       metadata: { profile },
     };

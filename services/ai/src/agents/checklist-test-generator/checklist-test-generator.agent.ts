@@ -91,7 +91,7 @@ export class ChecklistTestGeneratorAgent extends BaseAgent {
 
     return {
       analysis: typeof response.content === 'string' ? response.content : JSON.stringify(response.content),
-      model: this.model.modelName || 'o3',
+      model: this.model.modelName || 'gpt-6-sol',
       tokensUsed: response.usage_metadata?.total_tokens ?? 0,
     };
   }

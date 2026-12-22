@@ -105,7 +105,7 @@ export class CoverageAdvisorAgent extends BaseAgent {
 
     return {
       analysis: typeof response.content === 'string' ? response.content : JSON.stringify(response.content),
-      model: this.fastModel.modelName || 'gpt-4.1-mini',
+      model: this.fastModel.modelName || 'gpt-6-luna',
       tokensUsed,
     };
   }

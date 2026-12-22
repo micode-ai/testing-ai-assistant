@@ -101,7 +101,7 @@ Respond with ONLY valid JSON:
 
     return {
       result: JSON.stringify(proposal),
-      model: this.model.modelName || 'o3',
+      model: this.model.modelName || 'gpt-6-sol',
       tokensUsed,
       metadata: { proposal },
     };
